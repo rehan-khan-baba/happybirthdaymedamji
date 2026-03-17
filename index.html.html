@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Alisha ❤️</title>
+
+<style>
+body {
+  margin:0;
+  text-align:center;
+  font-family: Arial;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+#startBtn {
+  margin-top:200px;
+  padding:20px 40px;
+  font-size:20px;
+  background:#ff4da6;
+  border:none;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 0 25px pink;
+}
+
+#main {
+  display:none;
+  padding:20px;
+}
+
+h1 {
+  font-size:3em;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow:0 0 10px white;}
+  to {text-shadow:0 0 30px pink;}
+}
+
+img {
+  width:200px;
+  border-radius:50%;
+  margin-top:20px;
+  box-shadow:0 0 20px pink;
+}
+
+video {
+  width:75%;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size:20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-100vh);}
+}
+
+#secretBtn {
+  margin-top:20px;
+  padding:10px 20px;
+  background:#fff;
+  color:black;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+#secretMsg {
+  display:none;
+  margin-top:15px;
+  font-size:1.5em;
+  color:#ff4da6;
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">🎁 Click for your Surprise</button>
+
+<div id="main">
+  <h1>🎉 Happy Birthday Alisha 🎉</h1>
+
+  <!-- Photo (change link if you want) -->
+  <img src="https://i.imgur.com/4M34hi2.png">
+
+  <p id="text"></p>
+
+  <h3>— Rehan ❤️</h3>
+
+  <video autoplay loop muted controls>
+    <source src="https://cdn.pixabay.com/vimeo/269987787/night-15508.mp4" type="video/mp4">
+  </video>
+
+  <!-- Hidden Message -->
+  <button id="secretBtn">💌 Click here</button>
+  <div id="secretMsg">You are becoming special to me ❤️</div>
+
+  <audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+  </audio>
+</div>
+
+<script>
+let btn = document.getElementById("startBtn");
+let main = document.getElementById("main");
+let music = document.getElementById("music");
+
+btn.onclick = () => {
+  btn.style.display = "none";
+  main.style.display = "block";
+  music.play();
+
+  startTyping();
+  startHearts();
+};
+
+let message = "Hey Alisha... 💫\n\nAaj ka din bohot special hai...\nkyunki aaj aapka birthday hai 🎉\n\nAapki smile me kuch to baat hai...\njo bina wajah bhi dil ko khush kar deti hai ❤️\n\nIsliye socha aapke liye kuch alag karu...\nEk chhota sa surprise 🎁\n\nI hope aapko ye Chhota sa surprise pasand aaye 😊";
+
+let i = 0;
+function startTyping() {
+  let text = document.getElementById("text");
+  let interval = setInterval(() => {
+    text.innerHTML += message[i] === "\n" ? "<br>" : message[i];
+    i++;
+    if (i >= message.length) clearInterval(interval);
+  }, 45);
+}
+
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},6000);
+  },300);
+}
+
+document.getElementById("secretBtn").onclick = function() {
+  document.getElementById("secretMsg").style.display = "block";
+};
+</script>
+
+</body>
+</html>
